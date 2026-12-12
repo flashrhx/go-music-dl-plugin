@@ -68,6 +68,18 @@ services:
 
 > 权衡：关闭鉴权意味着任何能访问该服务的人都能触发本地下载。因此**不要把 go-music-dl 直接暴露到公网**，仅在内网使用，或通过反代/VPN 访问。
 
+​
+
+| ![](attachment/1.webp) | ![](attachment/2.webp) | ![](attachment/3.webp) | ![](attachment/4.webp) |
+| ---------------------- | ---------------------- | ---------------------- | ---------------------- |
+| ![](attachment/5.webp) | ![](attachment/6.webp) | ![](attachment/7.webp) | ​                      |
+
+​
+
+> go-music-dl：当配置登录拥有会员VIP的平台cookie的后，可获取搜索到更高质量的音源。亲测网易的音质都不错，性价比高（会员来自88VIP送的）。
+
+​
+
 ## 在 MusicFree 中使用
 
 本插件运行在 [MusicFree](https://github.com/maotoumao/MusicFree) 里（桌面版和安卓版均可），需要先安装 MusicFree，再安装本插件。
@@ -104,14 +116,26 @@ https://github.com/flashrhx/go-music-dl-plugin/releases/latest/download/go-music
 
 安装插件后，在插件设置里可填这些变量（都可以留空）：
 
-| **变量**        | **说明**                                                       |
-| ------------- | ------------------------------------------------------------ |
-| `serverUrl`   | 服务端地址，如 `http://192.168.1.10:8080`，不带 `/music`。留空用内置默认值      |
-| `quality`     | 默认音质：`low` / `standard` / `high` / `super` / `auto`，留空为自动    |
-| `sources`     | 搜索源，逗号分隔，如 `netease,qq,kugou`；留空由服务端按默认源搜索。填写顺序同时作为结果展示顺序    |
-| `sourceOrder` | 结果展示顺序，如 `netease,qq` → 先网易云后 QQ 音乐。留空则按 `sources` 顺序；都留空不排序 |
-| `nasBackup`   | go-music-dl 本地备份，**默认 0 关闭**。填 `1`  才开启                      |
+| **变量**        | **说明**                                                             |
+| ------------- | ------------------------------------------------------------------ |
+| `serverUrl`   | 服务端地址，如 `http://192.168.1.10:8080`，不带 `/music`。留空用内置默认值            |
+| `quality`     | 默认音质：`low` / `standard` / `high` / `super` / `auto`，留空为自动          |
+| `sources`     | 搜索源，逗号分隔，如 `local,netease,qq,kugou`；留空由服务端按默认源搜索。填写顺序同时作为结果展示顺序    |
+| `sourceOrder` | 结果展示顺序，如 `local,netease,qq` → 先网易云后 QQ 音乐。留空则按 `sources` 顺序；都留空不排序 |
+| `nasBackup`   | go-music-dl 本地备份，**默认 0 关闭**。填 `1`  才开启                            |
 
-## 演示截图
+> local：表示go-music-dl服务端下载的音乐库。
+>
+> nasBackup：默认 0 关闭，开启填 1 。开启后如下截图第4张，播放器下载同时，go-music-dl服务端也会同步下载一份。
 
-（截图位置预留）
+![](attachment/8.webp)
+
+## 插件截图
+
+| ![](attachment/9.webp)<br/>订阅插件，自动更新 | ![](attachment/10.webp)<br/>音乐平台 排行榜 | ![](attachment/11.webp)<br/>歌曲搜索 | ![](attachment/12.webp)<br/>本地备份- 播放器下载后服务端同步备份 |
+| ------------------------------------ | ------------------------------------ | -------------------------------- | ----------------------------------------------- |
+| ![](attachment/13.webp)              | ![](attachment/14.webp)              | ![](attachment/15.webp)          | ​                                               |
+
+​
+
+​
