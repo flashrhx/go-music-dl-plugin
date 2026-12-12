@@ -1,5 +1,5 @@
 /**
- * MusicFree 插件：以 NAS 上的 go-music-dl 作为音源
+ * MusicFree 插件：以 go-music-dl 服务端作为音源
  *
  * 原理：go-music-dl 的 Web 服务提供聚合搜索、音源解析（代理音频流）、
  * 歌词、封面等接口。本插件把这些接口包装成 MusicFree 插件协议。
@@ -17,7 +17,7 @@ import qs from "qs";
 // 配置
 // ---------------------------------------------------------------------------
 
-/** 内置默认 NAS 地址（已按要求固化，变量留空时自动使用） */
+/** 内置默认 go-music-dl 服务端地址（已按要求固化，变量留空时自动使用） */
 const DEFAULT_SERVER_URL = "http://192.168.0.8:8080/";
 
 /**
@@ -27,11 +27,11 @@ const DEFAULT_SERVER_URL = "http://192.168.0.8:8080/";
  */
 const PLUGIN_SRC_URL = "";
 
-/** 用户变量：在 MusicFree 插件管理页填写 NAS 服务地址 */
+/** 用户变量：在 MusicFree 插件管理页填写 go-music-dl 服务端地址 */
 const userVariables = [
   {
     key: "serverUrl",
-    name: "NAS 服务地址",
+    name: "go-music-dl 服务端地址",
     hint: "已内置 192.168.0.8:8080，留空即用；换地址时填这里（不要带 /music）",
   },
   {
@@ -42,7 +42,7 @@ const userVariables = [
   {
     key: "sources",
     name: "搜索源",
-    hint: "可选：逗号分隔，如 netease,qq,kugou；留空则由 NAS 自动选择",
+    hint: "可选：逗号分隔，如 netease,qq,kugou；留空则由 go-music-dl 服务端自动选择",
   },
   {
     key: "sourceOrder",
@@ -51,12 +51,12 @@ const userVariables = [
   },
   {
     key: "nasBackup",
-    name: "NAS本地备份",
-    hint: "播放/下载时让 NAS 同时把歌曲存到本地目录（服务端自动去重）。默认关闭；填 1 或 true 才开启",
+    name: "go-music-dl 本地备份",
+    hint: "播放/下载时让 go-music-dl 服务端同时把歌曲存到其本地目录（自动去重）。默认关闭；填 1 或 true 才开启",
   },
 ];
 
-/** 是否开启 NAS 本地备份：默认关闭，只有显式填 1/true/on/yes 才开启 */
+/** 是否开启 go-music-dl 本地备份：默认关闭，只有显式填 1/true/on/yes 才开启 */
 function isNasBackupEnabled(): boolean {
   try {
     const vars = env.getUserVariables() || {};
@@ -81,7 +81,7 @@ function getBase(): string {
     url = "";
   }
   if (!url) {
-    // 用户未填写时，使用内置的 NAS 地址（开箱即用）
+    // 用户未填写时，使用内置的 go-music-dl 服务端地址（开箱即用）
     url = DEFAULT_SERVER_URL;
   }
   url = url.replace(/\/+$/, "");
@@ -157,7 +157,7 @@ function getQuality(): string {
   }
 }
 
-/** 读取搜索源配置，返回数组；留空返回 []（让 NAS 用默认源） */
+/** 读取搜索源配置，返回数组；留空返回 []（让 go-music-dl 服务端用默认源） */
 function getSources(): string[] {
   try {
     const vars = env.getUserVariables() || {};
@@ -397,12 +397,12 @@ async function search(query: string, page: number, type: string) {
  * go-music-dl 的 /download?stream=1 会把真实音源解析后以音频字节流代理转发，
  * 支持 Range 拖动，且试听无需登录——直接把它作为播放 URL 返回即可。
  */
-/** 已在本次会话中触发过 NAS 备份的歌曲，避免播放/下载反复请求（服务端也会去重，这里是前置减负） */
+/** 已在本次会话中触发过 go-music-dl 本地备份的歌曲，避免播放/下载反复请求（服务端也会去重，这里是前置减负） */
 const backupTriggered = new Set<string>();
 
 /**
- * 后台触发 NAS 本地备份：调 /download?save_local=1，让 go-music-dl 把歌曲存到
- * NAS 配置好的下载目录。服务端自带 SQLite 去重，重复请求会 skipped 不会重复存。
+ * 后台触发 go-music-dl 本地备份：调 /download?save_local=1，让服务端把歌曲存到
+ * 其配置好的下载目录。服务端自带 SQLite 去重，重复请求会 skipped 不会重复存。
  * - 不阻塞 getMediaSource 返回播放地址；失败静默，绝不影响播放/下载。
  * - 请求不带 stream=1、不带 Range 头，否则 save_local 不生效。
  */
@@ -448,7 +448,7 @@ async function getMediaSource(musicItem: any, quality?: string) {
   const q = mapQuality(quality);
   if (q && q !== "auto") params.quality = q;
 
-  // 触发 NAS 本地备份（后台、带去重、失败静默），不影响播放地址返回
+  // 触发 go-music-dl 本地备份（后台、带去重、失败静默），不影响播放地址返回
   triggerNasBackup(params);
 
   const url = api("/download") + "?" + qs.stringify(params, { encodeValuesOnly: true });
@@ -688,11 +688,11 @@ async function importPlaylist(urlLike: string) {
 // ---------------------------------------------------------------------------
 
 const pluginInstance: IPlugin.IPluginDefine = {
-  platform: "NAS音源",
+  platform: "我的音源",
   // 每次修改代码后必须递增版本号，否则 MusicFree 判定「已是最新」不会更新
-  version: "1.0.5",
+  version: "1.0.7",
   author: "自建",
-  description: "从NAS中通过GO-MUSIC-DL进行播放，支持歌曲/歌单/专辑搜索、在线播放（音质切换、进度拖动）、整句歌词、歌单与专辑详情、排行榜、链接导入等功能",
+  description: "连接自建的 go-music-dl 服务端进行播放，支持歌曲/歌单/专辑搜索、在线播放（音质切换、进度拖动）、整句歌词、歌单与专辑详情、排行榜、链接导入等功能",
   // 声明更新源：公网 plugin.js 直链；留空则不声明
   srcUrl: PLUGIN_SRC_URL || undefined,
   userVariables: userVariables,

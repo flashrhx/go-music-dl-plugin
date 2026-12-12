@@ -1,6 +1,6 @@
 {
   "name": "go-music-dl-plugin",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "description": "让 MusicFree 使用 NAS 上 go-music-dl 作为音源的插件",
   "source": "src/index.ts",
   "main": "dist/go-music-dl-plugin.js",

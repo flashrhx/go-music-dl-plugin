@@ -1,0 +1,9 @@
+{
+  "desc": "MusicFree go-music-dl 音源插件订阅",
+  "plugins": [
+    {
+      "name": "我的音源",
+      "url": "https://github.com/flashrhx/go-music-dl-plugin/releases/latest/download/go-music-dl-plugin.js"
+    }
+  ]
+}

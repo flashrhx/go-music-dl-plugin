@@ -19,7 +19,7 @@ $parcel$defineInteropFlag(module.exports);
 
 $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8739ae039);
 /**
- * MusicFree 插件：以 NAS 上的 go-music-dl 作为音源
+ * MusicFree 插件：以 go-music-dl 服务端作为音源
  *
  * 原理：go-music-dl 的 Web 服务提供聚合搜索、音源解析（代理音频流）、
  * 歌词、封面等接口。本插件把这些接口包装成 MusicFree 插件协议。
@@ -33,16 +33,16 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
 // ---------------------------------------------------------------------------
 // 配置
 // ---------------------------------------------------------------------------
-/** 内置默认 NAS 地址（已按要求固化，变量留空时自动使用） */ const $f5bfd4ce37214f4f$var$DEFAULT_SERVER_URL = "http://192.168.0.8:8080/";
+/** 内置默认 go-music-dl 服务端地址（已按要求固化，变量留空时自动使用） */ const $f5bfd4ce37214f4f$var$DEFAULT_SERVER_URL = "http://192.168.0.8:8080/";
 /**
  * 插件自更新地址（公网可访问的 plugin.js 直链）。
  * 只有通过「网络 URL」安装、且此地址可达时，MusicFree 的自动更新才会生效。
  * 留空则不会声明更新源。把下面的地址改成你托管 plugin.js 的直链即可。
  */ const $f5bfd4ce37214f4f$var$PLUGIN_SRC_URL = "";
-/** 用户变量：在 MusicFree 插件管理页填写 NAS 服务地址 */ const $f5bfd4ce37214f4f$var$userVariables = [
+/** 用户变量：在 MusicFree 插件管理页填写 go-music-dl 服务端地址 */ const $f5bfd4ce37214f4f$var$userVariables = [
     {
         key: "serverUrl",
-        name: "NAS \u670D\u52A1\u5730\u5740",
+        name: "go-music-dl \u670D\u52A1\u7AEF\u5730\u5740",
         hint: "\u5DF2\u5185\u7F6E 192.168.0.8:8080\uFF0C\u7559\u7A7A\u5373\u7528\uFF1B\u6362\u5730\u5740\u65F6\u586B\u8FD9\u91CC\uFF08\u4E0D\u8981\u5E26 /music\uFF09"
     },
     {
@@ -53,7 +53,7 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
     {
         key: "sources",
         name: "\u641C\u7D22\u6E90",
-        hint: "\u53EF\u9009\uFF1A\u9017\u53F7\u5206\u9694\uFF0C\u5982 netease,qq,kugou\uFF1B\u7559\u7A7A\u5219\u7531 NAS \u81EA\u52A8\u9009\u62E9"
+        hint: "\u53EF\u9009\uFF1A\u9017\u53F7\u5206\u9694\uFF0C\u5982 netease,qq,kugou\uFF1B\u7559\u7A7A\u5219\u7531 go-music-dl \u670D\u52A1\u7AEF\u81EA\u52A8\u9009\u62E9"
     },
     {
         key: "sourceOrder",
@@ -62,11 +62,11 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
     },
     {
         key: "nasBackup",
-        name: "NAS\u672C\u5730\u5907\u4EFD",
-        hint: "\u64AD\u653E/\u4E0B\u8F7D\u65F6\u8BA9 NAS \u540C\u65F6\u628A\u6B4C\u66F2\u5B58\u5230\u672C\u5730\u76EE\u5F55\uFF08\u670D\u52A1\u7AEF\u81EA\u52A8\u53BB\u91CD\uFF09\u3002\u9ED8\u8BA4\u5173\u95ED\uFF1B\u586B 1 \u6216 true \u624D\u5F00\u542F"
+        name: "go-music-dl \u672C\u5730\u5907\u4EFD",
+        hint: "\u64AD\u653E/\u4E0B\u8F7D\u65F6\u8BA9 go-music-dl \u670D\u52A1\u7AEF\u540C\u65F6\u628A\u6B4C\u66F2\u5B58\u5230\u5176\u672C\u5730\u76EE\u5F55\uFF08\u81EA\u52A8\u53BB\u91CD\uFF09\u3002\u9ED8\u8BA4\u5173\u95ED\uFF1B\u586B 1 \u6216 true \u624D\u5F00\u542F"
     }
 ];
-/** 是否开启 NAS 本地备份：默认关闭，只有显式填 1/true/on/yes 才开启 */ function $f5bfd4ce37214f4f$var$isNasBackupEnabled() {
+/** 是否开启 go-music-dl 本地备份：默认关闭，只有显式填 1/true/on/yes 才开启 */ function $f5bfd4ce37214f4f$var$isNasBackupEnabled() {
     try {
         const vars = env.getUserVariables() || {};
         const raw = String(vars.nasBackup || "").trim().toLowerCase();
@@ -87,7 +87,7 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
     } catch (e) {
         url = "";
     }
-    if (!url) // 用户未填写时，使用内置的 NAS 地址（开箱即用）
+    if (!url) // 用户未填写时，使用内置的 go-music-dl 服务端地址（开箱即用）
     url = $f5bfd4ce37214f4f$var$DEFAULT_SERVER_URL;
     url = url.replace(/\/+$/, "");
     // 兼容自带 /music 前缀或自定义 base-path 已被包含的情况
@@ -158,7 +158,7 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
         return "";
     }
 }
-/** 读取搜索源配置，返回数组；留空返回 []（让 NAS 用默认源） */ function $f5bfd4ce37214f4f$var$getSources() {
+/** 读取搜索源配置，返回数组；留空返回 []（让 go-music-dl 服务端用默认源） */ function $f5bfd4ce37214f4f$var$getSources() {
     try {
         const vars = env.getUserVariables() || {};
         const raw = String(vars.sources || "").trim();
@@ -362,10 +362,10 @@ $parcel$export(module.exports, "default", () => $f5bfd4ce37214f4f$export$2e2bcd8
  * 获取实际播放地址。
  * go-music-dl 的 /download?stream=1 会把真实音源解析后以音频字节流代理转发，
  * 支持 Range 拖动，且试听无需登录——直接把它作为播放 URL 返回即可。
- */ /** 已在本次会话中触发过 NAS 备份的歌曲，避免播放/下载反复请求（服务端也会去重，这里是前置减负） */ const $f5bfd4ce37214f4f$var$backupTriggered = new Set();
+ */ /** 已在本次会话中触发过 go-music-dl 本地备份的歌曲，避免播放/下载反复请求（服务端也会去重，这里是前置减负） */ const $f5bfd4ce37214f4f$var$backupTriggered = new Set();
 /**
- * 后台触发 NAS 本地备份：调 /download?save_local=1，让 go-music-dl 把歌曲存到
- * NAS 配置好的下载目录。服务端自带 SQLite 去重，重复请求会 skipped 不会重复存。
+ * 后台触发 go-music-dl 本地备份：调 /download?save_local=1，让服务端把歌曲存到
+ * 其配置好的下载目录。服务端自带 SQLite 去重，重复请求会 skipped 不会重复存。
  * - 不阻塞 getMediaSource 返回播放地址；失败静默，绝不影响播放/下载。
  * - 请求不带 stream=1、不带 Range 头，否则 save_local 不生效。
  */ function $f5bfd4ce37214f4f$var$triggerNasBackup(baseParams) {
@@ -408,7 +408,7 @@ async function $f5bfd4ce37214f4f$var$getMediaSource(musicItem, quality) {
     if (extra && Object.keys(extra).length > 0) params.extra = JSON.stringify(extra);
     const q = $f5bfd4ce37214f4f$var$mapQuality(quality);
     if (q && q !== "auto") params.quality = q;
-    // 触发 NAS 本地备份（后台、带去重、失败静默），不影响播放地址返回
+    // 触发 go-music-dl 本地备份（后台、带去重、失败静默），不影响播放地址返回
     $f5bfd4ce37214f4f$var$triggerNasBackup(params);
     const url = $f5bfd4ce37214f4f$var$api("/download") + "?" + (0, ($parcel$interopDefault($iEn1Z$qs))).stringify(params, {
         encodeValuesOnly: true
@@ -621,11 +621,11 @@ async function $f5bfd4ce37214f4f$var$getLyric(musicItem) {
 // 插件实例
 // ---------------------------------------------------------------------------
 const $f5bfd4ce37214f4f$var$pluginInstance = {
-    platform: "NAS\u97F3\u6E90",
+    platform: "\u6211\u7684\u97F3\u6E90",
     // 每次修改代码后必须递增版本号，否则 MusicFree 判定「已是最新」不会更新
-    version: "1.0.5",
+    version: "1.0.7",
     author: "\u81EA\u5EFA",
-    description: "\u4ECENAS\u4E2D\u901A\u8FC7GO-MUSIC-DL\u8FDB\u884C\u64AD\u653E\uFF0C\u652F\u6301\u6B4C\u66F2/\u6B4C\u5355/\u4E13\u8F91\u641C\u7D22\u3001\u5728\u7EBF\u64AD\u653E\uFF08\u97F3\u8D28\u5207\u6362\u3001\u8FDB\u5EA6\u62D6\u52A8\uFF09\u3001\u6574\u53E5\u6B4C\u8BCD\u3001\u6B4C\u5355\u4E0E\u4E13\u8F91\u8BE6\u60C5\u3001\u6392\u884C\u699C\u3001\u94FE\u63A5\u5BFC\u5165\u7B49\u529F\u80FD",
+    description: "\u8FDE\u63A5\u81EA\u5EFA\u7684 go-music-dl \u670D\u52A1\u7AEF\u8FDB\u884C\u64AD\u653E\uFF0C\u652F\u6301\u6B4C\u66F2/\u6B4C\u5355/\u4E13\u8F91\u641C\u7D22\u3001\u5728\u7EBF\u64AD\u653E\uFF08\u97F3\u8D28\u5207\u6362\u3001\u8FDB\u5EA6\u62D6\u52A8\uFF09\u3001\u6574\u53E5\u6B4C\u8BCD\u3001\u6B4C\u5355\u4E0E\u4E13\u8F91\u8BE6\u60C5\u3001\u6392\u884C\u699C\u3001\u94FE\u63A5\u5BFC\u5165\u7B49\u529F\u80FD",
     // 声明更新源：公网 plugin.js 直链；留空则不声明
     srcUrl: $f5bfd4ce37214f4f$var$PLUGIN_SRC_URL || undefined,
     userVariables: $f5bfd4ce37214f4f$var$userVariables,
