@@ -10,7 +10,7 @@
 
 * 搜索歌曲、歌单、专辑（含分页）
 * 在线播放，支持音质切换、进度拖动
-* 整句歌词（不会一个字一个字蹦），显示码率/大小等歌曲信息
+* 整句歌词，显示码率/大小等歌曲信息
 * 歌单详情、专辑详情（分页）
 * 排行榜列表与详情
 * 导入单曲 / 导入歌单 / 专辑链接
@@ -134,7 +134,8 @@ https://github.com/flashrhx/go-music-dl-plugin/releases/latest/download/go-music
 
 | ![](attachment/9.webp)<br/>订阅插件，自动更新 | ![](attachment/10.webp)<br/>音乐平台 排行榜 | ![](attachment/11.webp)<br/>歌曲搜索 | ![](attachment/12.webp)<br/>本地备份- 播放器下载后服务端同步备份 |
 | ------------------------------------ | ------------------------------------ | -------------------------------- | ----------------------------------------------- |
-| ![](attachment/13.webp)              | ![](attachment/14.webp)              | ![](attachment/15.webp)          | ​                                               |
+| ![](attachment/13.webp)              | ![](attachment/14.webp)              | ![](attachment/15.webp)          | ![](attachment/16.webp)                         |
+| ![](attachment/17.webp)              | ![](attachment/18.webp)              | ![](attachment/19.webp)          | ​                                               |
 
 ​
 

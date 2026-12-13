@@ -1,12 +1,13 @@
 {
   "name": "go-music-dl-plugin",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "让 MusicFree 使用 NAS 上 go-music-dl 作为音源的插件",
   "source": "src/index.ts",
   "main": "dist/go-music-dl-plugin.js",
   "scripts": {
     "dev": "ts-node ./src/index.ts",
-    "build": "parcel build --no-cache --no-source-maps",
+    "build": "parcel build --no-cache --no-source-maps && node scripts/strip-comments.js",
+    "build:raw": "parcel build --no-cache --no-source-maps",
     "watch": "parcel watch"
   },
   "license": "AGPL-3.0",
@@ -16,6 +17,7 @@
     "qs": "^6.11.0"
   },
   "devDependencies": {
+    "@swc/core": "^1.16.30",
     "parcel": "^2.9.3",
     "ts-node": "^10.9.1",
     "typescript": "7.0.2"
